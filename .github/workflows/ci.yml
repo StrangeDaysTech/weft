@@ -80,8 +80,11 @@ jobs:
   # crash es R6: el decoder de yrs amplifica memoria sobre un update malformado de pocos bytes
   # (`with_capacity(N)` sin cota → `handle_alloc_error`, que catch_unwind no puede contener). El shim
   # es correcto (contiene panics, sin UB); el fallo está aguas abajo, en yrs. La mitigación llegó en
-  # CHARTER-08 (PR upstream y-crdt#639 + caveat en GOVERNANCE.md §Seguridad); lo que resta es
-  # adoptar el fix vía bump (FU-015). Ver AILOG-2026-07-10-001 §R6.
+  # CHARTER-08 (PR upstream y-crdt#639 + caveat en GOVERNANCE.md §Seguridad). El PR está
+  # MERGEADO upstream (2026-08-05) pero NO publicado: crates.io sigue en yrs 0.27.3, anterior al
+  # merge, y nuestro pin es =0.27.2 — así que el crash se sigue reproduciendo aquí y el trato
+  # informativo sigue vigente. Lo que resta es adoptar el fix vía bump cuando salga el release
+  # (FU-015). Ver AILOG-2026-07-10-001 §R6.
   fuzz:
     name: fuzz (smoke; crash informativo)
     runs-on: ubuntu-latest
