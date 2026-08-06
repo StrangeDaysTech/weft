@@ -298,8 +298,10 @@ Better to state them than to discover them in production:
 - **R6 — `yrs` decoder memory amplification.** A malformed update of a few bytes can declare an
   enormous length and make `yrs` reserve without bound; the allocation fails and the process aborts
   (`handle_alloc_error`, **not** catchable by `catch_unwind`). The shim is correct — it contains
-  panics, no UB; the failure is downstream. The fix is submitted upstream
-  ([y-crdt#639](https://github.com/y-crdt/y-crdt/pull/639), approved) and will be adopted via a bump.
+  panics, no UB; the failure is downstream. The fix is **merged upstream**
+  ([y-crdt#639](https://github.com/y-crdt/y-crdt/pull/639), merged 2026-08-05) but **not yet
+  released**: crates.io still ships `yrs 0.27.3`, which predates the merge. It will be adopted via
+  a bump once a release carries it.
   **In the meantime**: the relay already protects itself with a size cap and a memory limit; if you
   use the **direct** FFI path (`LoadDoc`/`ApplyUpdate`) with **untrusted** bytes, protect it the same
   way. See [`GOVERNANCE.md`](../GOVERNANCE.md#security) (Security section).

@@ -54,8 +54,9 @@ recoverable error, not abort), so `apply_update` is hardened upstream; two resid
 unbounded `with_capacity` (decode of *delete sets* and of *state vectors*, the latter reachable via
 `export_since`). On `glibc` (overcommit) the practical effect is a virtual reservation and a **clean
 decode error**, not a crash; the non-catchable `abort` only appears on hard memory-constrained hosts or
-eager allocators. The canonical fix lives upstream (the `try_reserve` PR to `y-crdt`); a regression fuzz
-target tracks the residual.
+eager allocators. The canonical fix lives upstream (the `try_reserve` PR to `y-crdt`, **merged
+2026-08-05**, not yet in a published release — crates.io still ships `yrs 0.27.3`); a regression fuzz
+target tracks the residual until a release carries it.
 
 ## License
 
